@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoolGames GmbH – Dein Gaming-Abo Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Direkt zum Hauptinhalt springen</a>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo" aria-label="CoolGames Startseite">
+        <img src="assets/logo.svg" alt="" width="36" height="36" aria-hidden="true">
+        <span>CoolGames</span>
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Shop &amp; Abos</a></li>
+          <li><a href="about.html">Über uns &amp; Marken</a></li>
+          <li><a href="lizenz.html">Lizenzbedingungen</a></li>
+          <li><a href="impressum.html">Kontakt &amp; Impressum</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <h1>Unbegrenzter Spielspaß mit CoolGamesPass</h1>
+    <p>Spiele über 150 ausgewählte Indie- und Retro-Games direkt auf deinem PC oder im Browser. Monatlich kündbar, keine versteckten Kosten – entwickelt von der CoolGames GmbH in Wien.</p>
+
+    <figure style="margin: 1.5rem 0;">
+      <img src="assets/hero-setup.jpg"
+           alt="Moderner Gaming-Arbeitsplatz mit Gaming-Stuhl, beleuchtetem PC-Gehäuse, Tastatur, Maus, Headset und einem Ultrawide-Monitor mit einer fiktiven Weltraum-Spieszene namens Stellar Voyage"
+           style="width: 100%; max-height: 420px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border);">
+      <figcaption style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
+        Dein Setup für den CoolGamesPass – Indie- und Retro-Gaming ohne Einschränkungen.
+      </figcaption>
+    </figure>
+
+    <section aria-labelledby="abo-heading">
+      <h2 id="abo-heading">Wähle dein Gaming-Abo</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <h3>CoolGamesPass Basic</h3>
+            <p>Ideal für Gelegenheitsspieler von 18 bis 50 Jahren. Zugang zum gesamten Basis-Spielekatalog.</p>
+            <div class="price">9,99 € <span style="font-size: 1rem; font-weight: normal;">/ Monat</span></div>
+            <ul style="margin-left: 1.2rem; margin-bottom: 1.5rem; color: var(--text-muted);">
+              <li>Über 100 Indie- &amp; Klassiker-Spiele</li>
+              <li>Full-HD Streaming &amp; Download</li>
+              <li>Monatlich kündbar</li>
+            </ul>
+          </div>
+          <button class="btn" onclick="mockCheckout('CoolGamesPass Basic (9,99 €/Monat)')">Jetzt abonnieren</button>
+        </article>
+
+        <article class="card" style="border-color: var(--accent);">
+          <div>
+            <h3>CoolGamesPass Ultimate</h3>
+            <p>Für echte Enthusiasten inklusive Day-One-Releases und Cloud-Save-Synchronisation.</p>
+            <div class="price">14,99 € <span style="font-size: 1rem; font-weight: normal;">/ Monat</span></div>
+            <ul style="margin-left: 1.2rem; margin-bottom: 1.5rem; color: var(--text-muted);">
+              <li>Alle 150+ Spiele inklusive Neuerscheinungen</li>
+              <li>4K Cloud-Gaming ohne Wartezeit</li>
+              <li>Exklusive In-Game-Boni</li>
+            </ul>
+          </div>
+          <button class="btn" onclick="mockCheckout('CoolGamesPass Ultimate (14,99 €/Monat)')">Jetzt abonnieren</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Gemockte Bestellbestätigung (Barrierefrei mit aria-live) -->
+    <div id="checkout-feedback" role="status" aria-live="polite" style="margin-top: 1.5rem;"></div>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <p>&copy; 2026 CoolGames GmbH, Wien. Alle Rechte vorbehalten.</p>
+      <ul class="footer-links">
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="lizenz.html">Lizenz</a></li>
+        <li><a href="barrierefreiheit.html">Barrierefreiheit</a></li>
+        <li><a href="credits.html">Medien &amp; Urheberrecht</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    const checkoutAudio = new Audio('assets/checkout-sound.wav');
+    checkoutAudio.volume = 0.4;
+
+    function mockCheckout(planName) {
+      checkoutAudio.currentTime = 0;
+      checkoutAudio.play().catch(() => {});
+
+      const box = document.getElementById('checkout-feedback');
+      box.innerHTML = `
+        <div class="card" style="border-color: var(--accent); background: #0c4a6e;">
+          <strong>Mock-Bestellung erfolgreich!</strong>
+          <p style="margin-top: 0.5rem; color: #fff;">
+            Du hast das Abo <strong>${planName}</strong> ausgewählt. 
+            Mit dem Kauf akzeptierst du unsere <a href="lizenz.html" style="color: var(--accent);">Lizenzbedingungen</a> 
+            und <a href="datenschutz.html" style="color: var(--accent);">Datenschutzerklärung</a>.
+          </p>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

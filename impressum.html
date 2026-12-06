@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt &amp; Impressum – CoolGames GmbH</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Direkt zum Hauptinhalt springen</a>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo" aria-label="CoolGames Startseite">
+        <img src="assets/logo.svg" alt="" width="36" height="36" aria-hidden="true">
+        <span>CoolGames</span>
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="index.html">Shop &amp; Abos</a></li>
+          <li><a href="about.html">Über uns &amp; Marken</a></li>
+          <li><a href="lizenz.html">Lizenzbedingungen</a></li>
+          <li><a href="impressum.html" aria-current="page">Kontakt &amp; Impressum</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <h1>Kontakt &amp; Impressum</h1>
+
+    <h2>Angaben gemäß § 24 Mediengesetz &amp; § 5 ECG</h2>
+    <p>
+      <strong>CoolGames GmbH</strong><br>
+      Musterstraße 12/3<br>
+      1010 Wien, Österreich
+    </p>
+    <p>
+      <strong>Unternehmensgegenstand:</strong> Betrieb einer Online-Plattform für Videospiel-Abonnements<br>
+      <strong>Geschäftsführung:</strong> Bruno Baccolini<br>
+      <strong>Firmenbuchnummer:</strong> FN 123456 x (Handelsgericht Wien)<br>
+      <strong>UID-Nummer:</strong> ATU12345678<br>
+      <strong>Kammerzugehörigkeit:</strong> Wirtschaftskammer Wien (WKO), Fachgruppe UBIT<br>
+      <strong>Kontakt:</strong> E-Mail: support@coolgames-example.at | Tel.: +43 1 234 56 78
+    </p>
+
+    <h2>Kontaktformular</h2>
+    <form id="contact-form" onsubmit="handleContactSubmit(event)">
+      <div class="form-group">
+        <label for="name">Ihr Name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Ihre E-Mail-Adresse</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="msg">Ihre Nachricht</label>
+        <textarea id="msg" name="msg" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn">Nachricht absenden</button>
+    </form>
+
+    <div id="contact-feedback" role="status" aria-live="polite" style="margin-top: 1.25rem;"></div>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <p>&copy; 2026 CoolGames GmbH, Wien. Alle Rechte vorbehalten.</p>
+      <ul class="footer-links">
+        <li><a href="impressum.html" aria-current="page">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="lizenz.html">Lizenz</a></li>
+        <li><a href="barrierefreiheit.html">Barrierefreiheit</a></li>
+        <li><a href="credits.html">Medien &amp; Urheberrecht</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('name');
+      const box = document.getElementById('contact-feedback');
+      const senderName = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'deine Nachricht';
+
+      box.innerHTML = `
+        <div class="card" style="border-color: var(--accent); background: #0c4a6e;">
+          <strong>Nachricht (gemockt) gesendet!</strong>
+          <p style="margin-top: 0.5rem; color: #fff;">
+            Vielen Dank, <strong>${senderName}</strong> – deine Anfrage wurde im Rahmen dieser Demo lokal erfasst.
+            Weitere Hinweise findest du in unserer <a href="datenschutz.html" style="color: var(--accent);">Datenschutzerklärung</a>.
+          </p>
+        </div>
+      `;
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
